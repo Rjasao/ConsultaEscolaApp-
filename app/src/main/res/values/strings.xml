@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Consulta-Escola</string>
+    <string name="navigation_drawer_open">Abrir menu de navegação</string>
+    <string name="navigation_drawer_close">Fechar menu de navegação</string>
+
+    <string name="header_filtros_busca">Filtros de busca</string>
+    <string name="header_conectar_api">Conectar à API</string>
+</resources>
+    
