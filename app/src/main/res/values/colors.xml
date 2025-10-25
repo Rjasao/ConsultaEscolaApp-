@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Cores padrão do tema escuro -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- CORES DO TEMA LARANJA -->
+    <color name="laranja_principal">#FF9800</color> <!-- Laranja 500 -->
+    <color name="laranja_escuro">#F57C00</color>    <!-- Laranja 700 -->
+    <color name="laranja_claro">#FFB74D</color>     <!-- Laranja 300 -->
+
+    <!-- ✅ NOVA COR PARA O ESTADO DE SUCESSO -->
+    <color name="verde_sucesso">#4CAF50</color>    <!-- Verde Material Design -->
 </resources>

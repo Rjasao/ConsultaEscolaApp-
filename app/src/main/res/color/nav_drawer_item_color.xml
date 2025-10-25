@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Cor quando o item está selecionado (usará a cor primária do tema) -->
+    <item android:color="?attr/colorPrimary" android:state_checked="true" />
+    <!-- Cor padrão para TEMA CLARO: PRETO -->
+    <item android:color="#000000" />
+</selector>
+    

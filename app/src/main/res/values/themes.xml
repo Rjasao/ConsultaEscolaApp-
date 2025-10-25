@@ -1,8 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.ConsultaEscola" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- ✅ CUSTOMIZAÇÃO DO TEMA LARANJA -->
+
+        <!-- Cor primária. Afeta a Toolbar, botões, etc. -->
+        <item name="colorPrimary">@color/laranja_principal</item>
+
+        <!-- Variante mais escura da cor primária. Afeta a barra de status. -->
+        <item name="colorPrimaryDark">@color/laranja_escuro</item>
+
+        <!-- Cor de destaque (accent). Usada por Checkboxes, RadioButtons, etc. -->
+        <item name="colorAccent">@color/laranja_escuro</item>
+
     </style>
 
     <style name="Theme.ConsultaEscola" parent="Base.Theme.ConsultaEscola" />

@@ -1,26 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="176dp"
-    android:background="?attr/colorPrimaryDark"
-    android:gravity="bottom"
+    android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:theme="@style/ThemeOverlay.AppCompat.Dark">
+    android:fitsSystemWindows="true">
 
-    <ImageView
-        android:layout_width="wrap_content"
+    <!-- Seção de Título Fixa no Topo -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:contentDescription="@string/app_name"
-        android:src="@mipmap/ic_launcher_round" />
+        android:background="?attr/colorPrimaryDark"
+        android:gravity="bottom"
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:paddingTop="8dp"
-        android:text="@string/header_conectar_api"
-        android:textAppearance="@style/TextAppearance.AppCompat.Body1" />
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/app_name"
+            android:src="@mipmap/ic_launcher_round" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:text="@string/header_conectar_api"
+            android:textAppearance="?attr/textAppearanceBody1"
+            android:textColor="?attr/colorOnPrimary" /> <!-- ✅ USA COR DO TEMA -->
+
+    </LinearLayout>
+
+    <!-- Área de Rolagem com o Formulário -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- Consumer Key -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Consumer Key"
+                android:textAppearance="?attr/textAppearanceSubtitle2"
+                android:textColor="?attr/colorOnSurface" /> <!-- ✅ USA COR DO TEMA -->
+            <EditText
+                android:id="@+id/edit_chave_consumidor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Sua chave aqui"
+                android:inputType="text" />
+
+            <!-- Consumer Secret -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Consumer Secret"
+                android:textAppearance="?attr/textAppearanceSubtitle2"
+                android:textColor="?attr/colorOnSurface" /> <!-- ✅ USA COR DO TEMA -->
+            <EditText
+                android:id="@+id/edit_segredo_consumidor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Seu segredo aqui"
+                android:inputType="textPassword" />
+
+            <Button
+                android:id="@+id/btn_salvar_chaves"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Salvar Chaves" />
+
+            <Button
+                android:id="@+id/btn_conectado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Conectar" />
+
+            <!-- Access Token -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Access Token"
+                android:textAppearance="?attr/textAppearanceSubtitle2"
+                android:textColor="?attr/colorOnSurface" /> <!-- ✅ USA COR DO TEMA -->
+            <EditText
+                android:id="@+id/edit_token_acesso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:enabled="false"
+                android:hint="Aguardando conexão..." />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Selecionar API:"
+                android:textAppearance="?attr/textAppearanceSubtitle2"
+                android:textColor="?attr/colorOnSurface" /> <!-- ✅ USA COR DO TEMA -->
+
+            <!-- Checkboxes usam a cor do tema por padrão -->
+            <CheckBox android:id="@+id/chk_alunos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Alunos" />
+            <CheckBox android:id="@+id/chk_ambientes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ambientes" />
+            <CheckBox android:id="@+id/chk_modalidades" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Modalidades"/>
+            <CheckBox android:id="@+id/chk_series" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Séries"/>
+            <CheckBox android:id="@+id/chk_servico" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Serviço"/>
+            <CheckBox android:id="@+id/chk_servidores" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Servidores"/>
+            <CheckBox android:id="@+id/chk_total_servidores_atuacao" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total Servidores Atuação"/>
+            <CheckBox android:id="@+id/chk_total_servidores_escolarizacao" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total Servidores Escolarização"/>
+            <CheckBox android:id="@+id/chk_total_vagas" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total Vagas"/>
+            <CheckBox android:id="@+id/chk_turma" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Turma"/>
+
+            <!-- Botões Apagar -->
+            <Button
+                android:id="@+id/btn_apagar_chave"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Apagar Chave"/>
+            <Button
+                android:id="@+id/btn_apagar_segredo"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Apagar Segredo"/>
+            <Button
+                android:id="@+id/btn_apagar_token"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Apagar Token"/>
+
+        </LinearLayout>
+    </ScrollView>
 
 </LinearLayout>
-
-
