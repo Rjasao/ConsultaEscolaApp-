@@ -1,0 +1,26 @@
+<!-- Arquivo: res/layout/dropdown_item_escola.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- ID: tv_dropdown_nome_escola -->
+    <TextView
+        android:id="@+id/tv_dropdown_nome_escola"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceSubtitle1"
+        tools:text="NOME DA ESCOLA GRANDE AQUI" />
+
+    <!-- ID: tv_dropdown_tipo_rede_escola -->
+    <TextView
+        android:id="@+id/tv_dropdown_tipo_rede_escola"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceCaption"
+        android:textColor="?android:attr/textColorSecondary"
+        tools:text="EMEI / DIR" />
+
+</LinearLayout>

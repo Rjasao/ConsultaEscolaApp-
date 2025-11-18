@@ -1,14 +1,320 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ConsultaEscolaFragment">
+    android:background="@color/white"
+    tools:context="minimal.consulta_escola.ConsultaEscolaFragment">
 
-    <!-- TODO: Update blank fragment layout -->
+    <!-- SEU LAYOUT DE BUSCA (100% INALTERADO) -->
+    <LinearLayout
+        android:id="@+id/search_container"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- INÍCIO DA MODIFICAÇÃO -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/textFieldLayout"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:hint="Digite o nome da escola"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:boxBackgroundColor="#FFF3E0">
+
+                <AutoCompleteTextView
+                    android:id="@+id/edit_text_busca"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textCapWords"
+                    android:textColor="@android:color/black"
+                    android:paddingVertical="16dp"
+                    android:paddingStart="16dp"
+                    android:maxLines="1" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <ProgressBar
+                android:id="@+id/progress_busca_escola"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="16dp"
+                android:elevation="6dp"
+                android:indeterminateTint="@color/laranja_principal"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:visibility="visible" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- FIM DA MODIFICAÇÃO -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_apagar_busca"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Limpar"
+                android:textColor="@color/laranja_principal"
+                app:strokeColor="@color/laranja_principal"
+                app:strokeWidth="1dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- SEU CONTÊINER PRINCIPAL (100% INALTERADO) -->
+    <FrameLayout
+        android:id="@+id/content_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/search_container"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- SUA LISTA DE RESULTADOS (100% INALTERADA) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/recycler_view_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:layout_constrainedHeight="true"
+            app:layout_constraintHeight_max="600dp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_view_escolas"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:listitem="@layout/item_escola" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- SEU CARD DE DETALHES E STATUS CONTAINER (MOVIMOS ELES PARA UM SCROLLVIEW) -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <!-- SEU CARD DE DETALHES (100% INALTERADO) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_detalhe_escola"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:visibility="gone"
+                    app:cardElevation="4dp"
+                    app:cardCornerRadius="8dp"
+                    tools:visibility="gone"
+                    app:strokeColor="@color/laranja_principal"
+                    app:strokeWidth="2dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+                            <androidx.core.widget.NestedScrollView
+                            android:layout_width="match_parent"
+                            android:layout_height="180dp">
+                            <HorizontalScrollView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+                                <TextView
+                                    android:id="@+id/tv_detalhes_completos"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:padding="16dp"
+                                    android:fontFamily="monospace"
+                                    android:lineSpacingExtra="4dp"
+                                    android:textAppearance="?attr/textAppearanceBody2"
+                                    tools:text="Nome da UE: EMEFM PROF. DERVILLE ALLEGRETTI\nDiretoria: DIRETORIA REGIONAL DE EDUCACAO JACANA/TREMEMBE\nDistrito: SANTANA\nCódigo da EU: 094668\nSituação: ATIVA\nRede: DIR\nEndereço: RUA VOLUNTÁRIOS DA PÁTRIA, 1553\nCEP: 02011-300\nTelefone: (11) 2979-1858\nEmail: emefderville@sme.prefeitura.sp.gov.br" />
+                            </HorizontalScrollView>
+
+                            </androidx.core.widget.NestedScrollView>
+                        <LinearLayout
+                            android:id="@+id/layout_botoes_card"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="8dp">
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_detalhe_copiar"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginEnd="4dp"
+                                android:text="Copiar" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_detalhe_copiar_end"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="4dp"
+                                android:layout_marginEnd="4dp"
+                                android:text="Copia End." />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_detalhe_maps"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:layout_marginStart="4dp"
+                                android:text="Maps" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ✅ INÍCIO: A NOVA "CAIXA FLUTUANTE" -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_dados_secundarios"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone"
+                    app:cardElevation="2dp"
+                    app:cardCornerRadius="8dp"
+                    tools:visibility="visible"
+                    app:strokeColor="@color/laranja_principal"
+                    app:strokeWidth="2dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="100dp"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:id="@+id/tv_titulo_dados_secundarios"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="?attr/textAppearanceTitleMedium"
+                            tools:text="Dados Adicionais" />
+
+                        <ProgressBar
+                            android:id="@+id/progress_dados_secundarios"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:indeterminate="true"
+                            android:visibility="gone"
+                            tools:visibility="visible"/>
+
+                        <TextView
+                            android:id="@+id/tv_mensagem_dados_secundarios"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:padding="16dp"
+                            android:gravity="center"
+                            android:visibility="gone"
+                            tools:text="Nenhum servidor encontrado."/>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/recycler_view_tabela_dados"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingBottom="8dp"
+                            android:visibility="gone"
+                            tools:itemCount="5"
+                            tools:listitem="@layout/item_tabela_linha" />
+
+                    </LinearLayout> <!-- ✅ TAG DE FECHAMENTO QUE FALTAVA -->
+
+                </com.google.android.material.card.MaterialCardView>
+                <!-- ✅ FIM: A NOVA "CAIXA FLUTUANTE" -->
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- SEU CONTAINER DE STATUS (100% INALTERADO) -->
+        <LinearLayout
+            android:id="@+id/status_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:visibility="visible"
+            tools:visibility="gone">
+            <ImageView
+                android:id="@+id/status_image"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:src="@drawable/ic_school_welcome"
+                app:tint="?attr/colorPrimaryVariant"
+                android:contentDescription="Ícone de status" />
+            <TextView
+                android:id="@+id/status_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Bem-vindo!\nUse a busca para encontrar uma escola."
+                android:textAlignment="center"
+                android:textAppearance="?attr/textAppearanceBody1"
+                android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+
+        <!-- SUA PROGRESSBAR (100% INALTERADA) -->
+        <ProgressBar
+            android:id="@+id/progress_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            tools:visibility="gone"/>
+
+    </FrameLayout>
+    <!-- ==================================================================== -->
+    <!-- RODAPÉ: DATA DA ÚLTIMA ATUALIZAÇÃO                                 -->
+    <!-- ==================================================================== -->
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
-
-</FrameLayout>
+        android:id="@+id/textView_data_atualizacao"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="#ECECEC"
+        android:padding="8dp"
+        android:textAlignment="center"
+        android:textColor="@color/black"
+        android:textStyle="italic"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:text="Dados atualizados em: 15/11/2025" />
+</androidx.constraintlayout.widget.ConstraintLayout>

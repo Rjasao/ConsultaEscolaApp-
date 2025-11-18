@@ -108,17 +108,79 @@
                 android:textAppearance="?attr/textAppearanceSubtitle2"
                 android:textColor="?attr/colorOnSurface" /> <!-- ✅ USA COR DO TEMA -->
 
-            <!-- Checkboxes usam a cor do tema por padrão -->
-            <CheckBox android:id="@+id/chk_alunos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Alunos" />
-            <CheckBox android:id="@+id/chk_ambientes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ambientes" />
-            <CheckBox android:id="@+id/chk_modalidades" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Modalidades"/>
-            <CheckBox android:id="@+id/chk_series" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Séries"/>
-            <CheckBox android:id="@+id/chk_servico" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Serviço"/>
-            <CheckBox android:id="@+id/chk_servidores" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Servidores"/>
-            <CheckBox android:id="@+id/chk_total_servidores_atuacao" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total Servidores Atuação"/>
-            <CheckBox android:id="@+id/chk_total_servidores_escolarizacao" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total Servidores Escolarização"/>
-            <CheckBox android:id="@+id/chk_total_vagas" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Total Vagas"/>
-            <CheckBox android:id="@+id/chk_turma" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Turma"/>
+            <!-- Checkboxes usam a cor do tema por padrão
+            Para quando clicar no checked com o nome "Alunos/Serie/Turno" o endpoint é: /api/alunosserieturno/{codesc}
+            Para quando clicar no checked com o nome "Ambientes" o endpoint é: /api/ambientes/{codesc}/
+            Para quando clicar no checked com o nome "Ambientes da escola" o endpoint é: /api/ambientesbyescola/{codesc}
+            Para quando clicar no checked com o nome "Modalidades"  o endpoint é: /api/modalidades/{codesc}
+            Para quando clicar no checked com o nome "Series estudantes" o endpoint é: /api/seriesestudantes/{codesc}
+            Para quando clicar no checked com o nome "Servico e atuação" o endpoint é: /api/servatuacao/{codesc}
+            Para quando clicar no checked com o nome "Servidores" o endpoint é: /api/servidores/{codesc}/
+            Para quando clicar no checked com o nome "Total de servidores/atuação" o endpoint é: /api/totservatuacao/{codesc}
+            Para quando clicar no checked com o nome "Total de servidores/escolarizacao" o endpoint é: /api/totservescolarizacao/{codesc}
+            Para quando clicar no checked com o nome "Total vagas/matrículas por série" o endpoint é: /api/totvagmatbyserie/{codesc}
+            Para quando clicar no checked com o nome "Turmas/série/turno" o endpoint é: /api/turmaserieturno/{codesc}
+            -->
+
+            <CheckBox
+                android:id="@+id/chk_alunos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Alunos/Série/Turno" />
+
+            <CheckBox
+                android:id="@+id/chk_ambientes_da_escola"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ambientes da escola" />
+
+            <CheckBox
+                android:id="@+id/chk_modalidades"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Modalidades"/>
+
+            <CheckBox
+                android:id="@+id/chk_series"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Séries estudantes"/>
+
+            <CheckBox
+                android:id="@+id/chk_servico"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Serviço e atuação"/>
+
+            <CheckBox
+                android:id="@+id/chk_servidores"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Servidores"/>
+
+            <CheckBox
+                android:id="@+id/chk_total_servidores_atuacao"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Total de servidores/atuação"/>
+
+            <CheckBox
+                android:id="@+id/chk_total_servidores_escolarizacao"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Total de servidores/escolarização"/>
+
+            <CheckBox
+                android:id="@+id/chk_total_vagas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Total vagas/matrículas por série"/>
+
+            <CheckBox
+                android:id="@+id/chk_turma"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Turma/Série/Turno"/>
 
             <!-- Botões Apagar -->
             <Button

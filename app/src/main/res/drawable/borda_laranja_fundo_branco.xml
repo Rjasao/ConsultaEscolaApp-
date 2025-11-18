@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- ✅ CORREÇÃO: Fundo transparente para que apenas a borda apareça -->
+    <solid android:color="@android:color/transparent" />
+
+    <!-- Borda (stroke) -->
+    <stroke
+        android:width="2dp"
+        android:color="@color/laranja_principal" /> <!-- Usando a cor que já existe no seu projeto -->
+
+    <!-- Cantos arredondados -->
+    <corners android:radius="8dp" /> <!-- Você pode ajustar o raio se quiser mais ou menos arredondado -->
+
+</shape>

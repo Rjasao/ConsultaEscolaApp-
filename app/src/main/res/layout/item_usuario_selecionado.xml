@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/label_background_contorno"
+    android:layout_marginTop="8dp"
+    android:padding="12dp">
+
+    <!-- Ícone de "X" para remover o usuário -->
+    <ImageButton
+        android:id="@+id/button_remover_usuario"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_close"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Remover Usuário"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <!-- Nome do Usuário -->
+    <TextView
+        android:id="@+id/textView_nome_usuario"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:textAppearance="?attr/textAppearanceBody1"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/button_remover_usuario"
+        tools:text="Nome Completo do Usuário da Silva" />
+
+    <!-- RF e Telefone -->
+    <TextView
+        android:id="@+id/textView_rf_telefone_usuario"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textAppearance="?attr/textAppearanceBody2"
+        android:textColor="?android:attr/textColorSecondary"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textView_nome_usuario"
+        app:layout_constraintEnd_toEndOf="@id/textView_nome_usuario"
+        tools:text="RF: 123.456.7  /  Telefone: (11) 99999-9999" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

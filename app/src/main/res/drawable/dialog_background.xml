@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- Cor do fundo. Use ?attr/colorSurface para se adaptar ao tema claro/escuro -->
+    <solid android:color="?attr/colorSurface" />
+    <!-- Cantos arredondados -->
+    <corners android:radius="28dp" />
+</shape>
+    

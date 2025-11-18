@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Ícone de Alerta (Opcional, mas recomendado) -->
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:src="@drawable/ic_warning"
+        android:contentDescription="Ícone de alerta"
+        android:backgroundTint="?attr/colorError" />
+
+    <!-- Título do Dialog -->
+    <TextView
+        android:id="@+id/tv_dialog_title"
+        style="?attr/textAppearanceTitleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="Você tem certeza?" />
+
+    <!-- Mensagem de Confirmação -->
+    <TextView
+        android:id="@+id/tv_dialog_message"
+        style="?attr/textAppearanceBodyMedium"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="A informação será excluída permanentemente." />
+
+    <!-- Botões de Ação -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <!-- Botão Cancelar -->
+        <Button
+            android:id="@+id/btn_cancelar_exclusao"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:text="Cancelar" />
+
+        <!-- Botão Confirmar Exclusão (estilo destacado com cor de erro) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_confirmar_exclusao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="?attr/colorError"
+            android:text="Sim, Excluir" />
+    </LinearLayout>
+
+</LinearLayout>

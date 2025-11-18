@@ -1,68 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity"
-    android:fitsSystemWindows="true">
+    android:fitsSystemWindows="true"
+    tools:context="minimal.consulta_escola.MainActivity"
+    tools:openDrawer="start">
 
-    <!-- Conteúdo Principal da Tela (Toolbar, Fragmentos, etc.) -->
+    <!-- 1. CONTEÚDO PRINCIPAL VISÍVEL DA TELA -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <androidx.appcompat.widget.Toolbar
+        <!-- Barra de Ferramentas Superior (Toolbar) -->
+        <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
-            app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
+            android:background="?attr/colorPrimary">
 
-            <!-- Este ícone agora abre a gaveta direita -->
+            <!-- ✅ INÍCIO DA ADIÇÃO: Ícone para a gaveta da direita -->
             <ImageView
                 android:id="@+id/right_drawer_icon"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_gravity="end"
-                android:padding="12dp"
-                android:contentDescription="Abrir formulário da API" />
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Abrir menu de conexão" />
+            <!-- ✅ FIM DA ADIÇÃO -->
 
-        </androidx.appcompat.widget.Toolbar>
+        </com.google.android.material.appbar.MaterialToolbar>
 
-        <FrameLayout
+        <!-- Container onde os Fragmentos serão carregados -->
+        <androidx.fragment.app.FragmentContainerView
             android:id="@+id/fragment_container"
+            android:name="minimal.consulta_escola.ConsultaEscolaFragment"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1" />
 
+        <!-- Barra de Navegação Inferior -->
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottom_navigation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:menu="@menu/bottom_nav_menu" />
+
     </LinearLayout>
 
-    <!-- Gaveta Esquerda (Menu Principal) - Padrão -->
+    <!-- 2. GAVETA DE NAVEGAÇÃO DA ESQUERDA (Menu "Sobre") -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view_left"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        app:headerLayout="@layout/nav_header_left"
+        app:headerLayout="@layout/nav_header"
         app:menu="@menu/drawer_menu" />
 
-    <!-- GAVETA DIREITA (Formulário) - ✅ ESTRUTURA CORRIGIDA -->
-    <!-- Agora também é um NavigationView para consistência visual -->
+    <!-- 3. GAVETA DE NAVEGAÇÃO DA DIREITA (Formulário de Conexão) -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/nav_view_right"
-        android:layout_width="280dp"
+        android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="end"
-        app:headerLayout="@layout/nav_header_right">
-        <!-- O formulário inteiro está no headerLayout. O app:menu pode ficar vazio. -->
-    </com.google.android.material.navigation.NavigationView>
+        app:headerLayout="@layout/nav_header_right" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

@@ -1,1 +1,14 @@
+gitignore
+# Arquivos de compilação
 /build
+/app/build
+
+# Arquivos de configuração da IDE
+/.idea/
+*.iml
+
+# Arquivos de propriedades locais (NUNCA ENVIAR!)
+local.properties# Outros...
+.DS_Store
+*.apk
+*.aab

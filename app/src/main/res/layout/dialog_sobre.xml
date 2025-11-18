@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/dialog_background">
+    <!-- ✅ INÍCIO DA ADIÇÃO: O bloco do logo que estava faltando -->
+    <ImageView
+        android:id="@+id/logo_dialog"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:layout_gravity="center_horizontal"
+        android:src="@drawable/logo"
+        android:contentDescription="Logo do Aplicativo" />
+    <!-- ✅ FIM DA ADIÇÃO -->
+
+    <!-- 2. Título "Sobre o App" -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="16dp"
+        android:text="Sobre o Consulta Escola"
+        android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
+        android:textColor="?android:attr/textColorPrimary" />
+
+    <!-- 3. Texto da Assinatura -->
+    <TextView
+        android:id="@+id/assinatura_texto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:text="Versão: 1.0.0\n\nIdealizado para facilitar o acesso público a informações da rede de ensino.\n\n---\n\nArquitetura e Desenvolvimento:\nArquiteto Master Prof. Ricardo T. Bela\n\n© 2025 - Todos os direitos reservados."
+        android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+        android:textColor="?android:attr/textColorSecondary" />
+
+    <!-- 4. Botão para Fechar -->
+    <Button
+        android:id="@+id/botao_fechar_dialog"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginTop="24dp"
+        android:text="Fechar" />
+
+</LinearLayout>

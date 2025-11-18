@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Usar um ScrollView garante que o conteúdo não seja cortado em telas menores -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        tools:context="minimal.consulta_escola.DetalheEscolaFragment">
+
+        <TextView
+            android:id="@+id/tv_detalhe_nome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
+            android:textStyle="bold"
+            tools:text="NOME GRANDE DA ESCOLA MUNICIPAL PROFESSORA MARIA" />
+
+        <TextView
+            android:id="@+id/tv_detalhe_completo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:lineSpacingExtra="6dp"
+            android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+            tools:text="Diretoria: DIRETORIA REGIONAL DE EDUCAÇÃO\nEndereço: Rua dos Exemplos, 123\nBairro: Centro\nCEP: 12345-678\nTelefone: (11) 99999-8888\nEmail: escola@exemplo.com" />
+
+    </LinearLayout>
+</ScrollView>

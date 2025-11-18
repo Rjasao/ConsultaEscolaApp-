@@ -3,5 +3,5 @@
     <!-- Cor quando o item está selecionado (usará a cor primária do tema) -->
     <item android:color="?attr/colorPrimary" android:state_checked="true" />
     <!-- Cor padrão para TEMA ESCURO: BRANCO -->
-    <item android:color="#FFFFFF" />
+    <item android:color="#FFFFFFFF" />
 </selector>

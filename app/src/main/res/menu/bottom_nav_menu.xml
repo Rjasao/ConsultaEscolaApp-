@@ -1,20 +1,13 @@
-<!-- Em: app/src/main/res/menu/bottom_nav_menu.xml -->
+<?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
-
     <item
         android:id="@+id/nav_consulta_escola"
-        android:icon="@drawable/ic_school"
-        android:title="Escolas" />
-
+        android:icon="@drawable/ic_search"
+        android:title="Consulta Escola" />
     <item
         android:id="@+id/nav_aquisicao_veiculos"
         android:icon="@drawable/ic_vehicle"
-        android:title="Veículos" />
-
-    <item
-        android:id="@+id/nav_adm"
-        android:icon="@drawable/ic_admin"
-        android:title="ADM" />
+        android:title="Aquisição de Veículo" />
 
 </menu>
     

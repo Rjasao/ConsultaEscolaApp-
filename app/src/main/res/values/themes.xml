@@ -13,6 +13,13 @@
         <item name="colorAccent">@color/laranja_escuro</item>
 
     </style>
+    <style name="Widget.App.TextInputLayout.OutlinedBox.OrangeAlways" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+        <item name="boxStrokeColor">@color/selector_text_input_border</item>
+
+    </style>
 
     <style name="Theme.ConsultaEscola" parent="Base.Theme.ConsultaEscola" />
+
+
 </resources>

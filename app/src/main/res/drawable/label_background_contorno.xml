@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Cor de fundo da label. Usamos uma cor bem suave para não brigar com o texto. -->
+    <solid android:color="#F5F5F5" />
+
+    <!-- A cor e a espessura do contorno (da borda). -->
+    <stroke
+        android:width="1dp"
+        android:color="#CCCCCC" />
+
+    <!-- O arredondamento dos cantos. -->
+    <corners android:radius="8dp" />
+
+    <!-- Um espaçamento interno para o texto não ficar colado nas bordas. -->
+    <padding
+        android:left="12dp"
+        android:top="12dp"
+        android:right="12dp"
+        android:bottom="12dp" />
+</shape>

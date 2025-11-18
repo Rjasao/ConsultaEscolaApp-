@@ -4,6 +4,10 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <queries>
+        <package android:name="com.google.android.apps.maps" />
+    </queries>
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -12,20 +16,26 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ConsultaEscola"
         android:usesCleartextTraffic="true"
-        tools:overrideLibrary="com.jem.rubberpicker"
-        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-        tools:replace="android:appComponentFactory">
+        tools:overrideLibrary="com.jem.rubberpicker">
 
+        <!-- 1. AuthActivity agora é a tela de início (LAUNCHER) e está exportada (exported="true") -->
         <activity
-            android:name=".MainActivity"
+            android:name=".AuthActivity"
             android:exported="true">
-
-            <!-- ESTE BLOCO FAZ O ÍCONE APARECER NO CELULAR -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
 
+        <!-- 2. MainActivity não é mais a tela de início (o intent-filter foi removido) -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity">
+            <!-- O intent-filter foi removido daqui -->
         </activity>
 
     </application>
